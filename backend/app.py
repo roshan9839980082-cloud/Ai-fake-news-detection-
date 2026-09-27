@@ -488,7 +488,7 @@ def faq_ai():
 def get_recent_news():
     api_key = os.getenv('GNEWS_API_KEY') # Yahan apni GNews/NewsAPI key dalein
     print("DEBUG API KEY:", api_key)  #Check karo terminal me key print ho rahi hai ya None aa raha hai
-    url = f'https://gnews.io/api/v4/top-headlines?category=general&lang=en&max=3&apikey={api_key}'
+    url = f'https://gnews.io/api/v4/top-headlines?category=general&lang=en&country=in&max=3&apikey={api_key}'
     
     try:
         response = requests.get(url)
@@ -507,4 +507,5 @@ def render_page(page_name):
     except:
         return "Page not found!", 404
 
-
+if __name__ == '__main__':
+    app.run()
