@@ -879,12 +879,16 @@ section {
   .button-container {
     flex-direction: column;
     width: 100%;
-    padding: 0px;
+    box-sizing: border-box;
+    padding: 0 50px; /* Left aur Right dono taraf se 50px ki duri */
+    gap: 12px;
   }
 
   .btn {
     width: 100%;
+    box-sizing: border-box;
   }
+
 
   /* Cards Layout ko adjust karein */
   .cards-container {
