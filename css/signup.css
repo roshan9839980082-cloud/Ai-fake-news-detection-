@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -24,7 +26,6 @@ body {
   align-items: center;
 }
 
-/* Header & Logo Outer Section */
 .header-section {
   text-align: center;
   margin-bottom: 24px;
@@ -77,7 +78,6 @@ body {
   color: #64748b;
 }
 
-/* Card Styling */
 .signup-card {
   width: 100%;
   background: #ffffff;
@@ -87,7 +87,6 @@ body {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
 
-/* Google Button */
 .google-btn {
   width: 100%;
   padding: 11px;
@@ -115,7 +114,6 @@ body {
   height: 18px;
 }
 
-/* Divider */
 .divider {
   position: relative;
   text-align: center;
@@ -140,7 +138,6 @@ body {
   color: #94a3b8;
 }
 
-/* Form & Input Fields */
 #signupForm {
   display: flex;
   flex-direction: column;
@@ -180,7 +177,7 @@ body {
   font-size: 14px;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
-  background-color: #edf5ff; /* Light soft blue tint as seen in screenshot */
+  background-color: #edf5ff;
   color: #1e293b;
   outline: none;
   transition: all 0.2s ease;
@@ -196,7 +193,6 @@ body {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
-/* Submit Button */
 .submit-btn {
   width: 100%;
   padding: 12px;
@@ -219,7 +215,6 @@ body {
   opacity: 0.93;
 }
 
-/* Card Footer Link */
 .card-footer {
   text-align: center;
   margin-top: 20px;
@@ -235,4 +230,24 @@ body {
 
 .card-footer a:hover {
   text-decoration: underline;
+}
+
+/* Guest Button */
+.guest-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px 14px;
+  background-color: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.guest-btn:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
 }

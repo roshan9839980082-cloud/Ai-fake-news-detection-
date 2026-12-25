@@ -355,22 +355,59 @@ body {
     color: #64748b;
 }
 
+/* Typo fix: '*' instead of '-' */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
 @media (max-width: 768px) {
-  html, body {
+  html,
+  body {
     width: 100%;
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
-  /* Agar footer ya uske parent container ko width di hai toh use 100% karein */
-  .footer, .footer-container, .sidebar {
+  body {
+    margin: 0;
+    padding: 120px 0 0 0; /* sirf top space, left/right 0 */
+  }
+
+  .history-wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .site-footer,
+  .footer,
+  .footer-container,
+  .sidebar {
     width: 100% !important;
     max-width: 100% !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
-    padding-left: 15px; /* Agar andar content chipak raha ho toh padding dein */
-    padding-right: 15px;
     box-sizing: border-box;
+  }
+
+  .site-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
   }
 }

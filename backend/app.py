@@ -134,15 +134,14 @@ def check_news():
             'error': str(e)
         }), 500
 
-# --- Signup Route ---
 @app.route('/signup.html', methods=['GET', 'POST'])
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
     if request.method == 'POST':
-        username = request.form.get('username')
-        email = request.form.get('email')
-        password = request.form.get('password')
-        
+        username = (request.form.get('username') or '').strip()
+        email = (request.form.get('email') or '').strip().lower()
+        password = request.form.get('password') or ''
+
         if not username or not email or not password:
             return "All fields are required!", 400
 
@@ -153,12 +152,14 @@ def signup():
         hashed_password = generate_password_hash(password)
 
         try:
-            users_collection.insert_one({
+            inserted = users_collection.insert_one({
                 'username': username,
                 'email': email,
                 'password': hashed_password
             })
+            print("SIGNUP SAVED ID:", inserted.inserted_id)
         except Exception as e:
+            print("MongoDB Signup Error:", e)
             return f"MongoDB Error: {e}", 500
 
         return redirect('/login')
@@ -205,6 +206,13 @@ def save_article():
             'error': str(e)
         }), 500
 
+@app.route('/guest-login', methods=['POST'])
+def guest_login():
+    session['user_id'] = 'guest'
+    session['username'] = 'Guest'
+    session['is_guest'] = True
+    return jsonify({'success': True, 'redirect': '/'})
+    
 
 # --- GET SAVED ARTICLES ROUTE ---
 @app.route('/api/get-saved-articles', methods=['GET'])
@@ -318,7 +326,7 @@ def delete_history_item(item_id):
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        email = request.form.get('email')
+        email = (request.form.get('email') or '').strip().lower()
         password = request.form.get('password')
 
         user = users_collection.find_one({'email': email})
@@ -438,11 +446,9 @@ def update_profile():
 def profile():
     if 'user_id' not in session:
         return redirect('/login')
-    
-    # Database se current logged-in user ka data nikal lo
+    if session.get('is_guest') or session['user_id'] == 'guest':
+        return redirect('/')
     user = users_collection.find_one({'_id': ObjectId(session['user_id'])})
-    
-    # Template ko user object pass kar do
     return render_template('profile.html', user=user)
 
 # --- FAQ AI SEARCH ROUTE ---
